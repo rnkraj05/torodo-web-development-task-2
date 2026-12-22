@@ -29,9 +29,9 @@ a { color: var(--plum-2); }
 
 /* Alert strip above the header */
 .alert-strip {
-  width: 100vw;
+  width: 100%;
   padding: .6rem 1rem;
-  box-sizing: content-box;
+  box-sizing: border-box;
   background: #fff4d6;
   border-bottom: 1px solid #e6cf8a;
   text-align: center;
