@@ -8,24 +8,24 @@ For `Fixed`, link the commit (open the commit on GitHub and copy its address). F
 
 | Ticket | Status | Root cause (why it happened) | Fix (file and what you changed) | How you checked | Commit |
 | --- | --- | --- | --- | --- | --- |
-| WEB-101 | | | | | |
-| WEB-102 | | | | | |
-| WEB-103 | | | | | |
-| WEB-104 | | | | | |
-| WEB-105 | | | | | |
-| WEB-106 | | | | | |
-| WEB-107 | | | | | |
-| WEB-108 | | | | | |
-| WEB-109 | | | | | |
-| WEB-110 | | | | | |
-| WEB-111 | | | | | |
-| WEB-112 | | | | | |
-| WEB-113 | | | | | |
-| WEB-114 | | | | | |
-| WEB-115 | | | | | |
-| WEB-116 | | | | | |
+| WEB-101 | Fixed | The alert strip used 100vw with content-box sizing, making its total width exceed the viewport. | `css/style.css` — changed the width to 100% and used border-box sizing. | Checked the CSS sizing rules to ensure the alert strip fits its parent without adding horizontal overflow. | [Commit](https://github.com/rnkraj05/torodo-web-development-task-2/commit/7ae6d0e0e181d7c6dc0edab5bee453e6fe32c2fd) |
+| WEB-102 | Fixed | The timetable scroll styling targeted `.table-wrap`, but the timetable page uses `.table-scroll`. | `css/style.css` — applied horizontal overflow scrolling to both table wrapper classes. | Checked that `.table-scroll` and `.table-wrap` both receive `overflow-x: auto`. | [Commit](https://github.com/rnkraj05/torodo-web-development-task-2/commit/c86b9fc7a4f68b8a6c41a06d2f62f37bec43cba1) |
+| WEB-103 | Fixed | The menu script compared the string returned by `getAttribute()` with a boolean, so the expanded state was detected incorrectly. | `js/menu.js` and the HTML pages — corrected the comparison to the string `'true'` and deferred the menu script. | Checked the menu state comparison and script loading order in the source. | [Commit](https://github.com/rnkraj05/torodo-web-development-task-2/commit/47cd93c9021abdc2887c2e2b3ac5c701bc24f64a) |
+| WEB-104 | Fixed | The fare chart link used a path that worked locally but did not resolve correctly on the deployed GitHub Pages site. | `fares.html` — corrected the PDF link to use a deployment-compatible path. | Checked the updated PDF link target in `fares.html`. | [Commit](https://github.com/rnkraj05/torodo-web-development-task-2/commit/4e70157ce8e307e5cf31ef8936ee2c335ae6c995) |
+| WEB-105 | Fixed | The `.page` container's `overflow: hidden` prevented the sticky header from behaving correctly while scrolling. | `css/style.css` — removed the overflow restriction from `.page`. | Checked the page container and sticky header CSS rules. | [Commit](https://github.com/rnkraj05/torodo-web-development-task-2/commit/9b8dbda27b4761e3d37c3d6efcf998d17e3c401e) |
+| WEB-106 | Fixed | The status badge styles did not distinguish delayed and cancelled services with the required warning colours. | `css/style.css` — restored the green, amber and red status badge colours. | Checked the CSS status variants against the required Running, Delayed and Cancelled colours. | [Commit](https://github.com/rnkraj05/torodo-web-development-task-2/commit/446b4a5ad69c39a9cad830f39dfca34a77701d6a) |
+| WEB-107 | Fixed | The jetty image was being stretched instead of preserving its original aspect ratio. | `css/style.css` — corrected the image sizing and cropping behaviour. | Checked the image sizing rules to ensure the image keeps its proportions. | [Commit](https://github.com/rnkraj05/torodo-web-development-task-2/commit/89314ad094c78005e5d29cca0b194851947bbc34) |
+| WEB-108 | Fixed | The Lohapul navigation link did not match the target section identifier. | `jetties.html` — corrected the Lohapul jump link target. | Checked that the Lohapul link target matches the section ID. | [Commit](https://github.com/rnkraj05/torodo-web-development-task-2/commit/dc669e0931d9132016b7c39ee304cf095119aad7) |
+| WEB-109 | Fixed | The Hindi notice did not declare its language, so screen readers could use the page's default English voice. | `index.html` — added the Hindi language attribute to the notice. | Checked that the Hindi notice declares Hindi as its language. | [Commit](https://github.com/rnkraj05/torodo-web-development-task-2/commit/be1038c1b01b403a7fc7048a34842673589fa37c) |
+| WEB-110 | Fixed | The time formatter did not pad single-digit hour or minute values with leading zeroes. | `js/next-ferry.js` — updated time formatting to produce two-digit hours and minutes. | Checked the formatter logic for zero-padded time output. | [Commit](https://github.com/rnkraj05/torodo-web-development-task-2/commit/f0b1cd88b800c42a406a42a7610e4b9bc1402f93) |
+| WEB-111 | Fixed | The next-boat calculation used the device's local timezone instead of Indian Standard Time. | `js/next-ferry.js` — updated the schedule calculation to use the Asia/Kolkata timezone. | Checked that the schedule logic explicitly uses Asia/Kolkata rather than the device timezone. | [Commit](https://github.com/rnkraj05/torodo-web-development-task-2/commit/b32ae6bd29f0c25bc6878703fa7c9200fb573f4c) |
+| WEB-112 | Fixed | The Fares page was missing descriptive page metadata. | `fares.html` — added a meaningful page title and meta description. | Checked the page title and description in the HTML head. | [Commit](https://github.com/rnkraj05/torodo-web-development-task-2/commit/0e2ddbadef38c400c1d208132396dd242a62147d) |
+| WEB-113 | Fixed | The timetable did not have a dedicated print layout, so screen-only elements and unsuitable table formatting appeared in print. | `css/print.css` — added print-specific A4 landscape styling, hidden screen-only elements, improved table headings and page layout. | Checked the print stylesheet for page size, margins, hidden elements, table headings and route page breaks. | [Commit](https://github.com/rnkraj05/torodo-web-development-task-2/commit/9331188a2986c436107ab53aaafac82eadff4f67) |
+| WEB-114 | Duplicate of WEB-101 | The reported home-page sideways overflow is the same alert-strip width issue already addressed by WEB-101. | | | |
+| WEB-115 | Won't fix | Internet Explorer 11 is an obsolete browser. Microsoft Edge is already installed on the affected PC and can be used to access the website. | | | |
+| WEB-116 | Works as intended | The 05:40 Island Line boat does not run on Fridays because of weekly engine maintenance. The timetable explicitly lists it for Monday to Thursday and Saturday only. | | | |
 
 ## Notes
 
 - Bugs you found that were not in any ticket (optional):
-- One thing you learned about the browser's developer tools:
+- One thing you learned about the browser's developer tools: The device toolbar can be used to test responsive layouts at different screen widths.
