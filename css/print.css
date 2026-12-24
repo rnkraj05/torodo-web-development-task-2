@@ -1,3 +1,140 @@
-/* print.css - styles for printing.
-   The office wants proper printed timetables for the jetty notice boards.
-   TODO: see print-spec.md (ticket WEB-113). Nothing here yet. */
+/* WEB-113: A4 landscape timetable print layout */
+
+@page {
+  size: A4 landscape;
+  margin: 12mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-size: 11pt;
+  }
+
+  * {
+    color: #000 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  .alert-strip,
+  .site-header,
+  .site-footer,
+  .menu,
+  .nav-toggle,
+  .print-btn {
+    display: none !important;
+  }
+
+  .page,
+  #main {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  #main > h1,
+  #main > .lead {
+    display: none !important;
+  }
+
+  #main::before {
+    content: "Nadipaar Ferry Co-operative - Timetable from 1 January 2027 - printed from nadipaar.example/timetable.html";
+    display: block;
+    font-size: 10pt;
+    font-weight: bold;
+    margin-bottom: 7mm;
+  }
+
+  .route {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    break-before: page;
+    page-break-before: always;
+    break-inside: auto;
+  }
+
+  .route:first-of-type {
+    break-before: auto;
+    page-break-before: auto;
+  }
+
+  .route h2 {
+    font-size: 16pt !important;
+    font-weight: bold;
+    margin: 0 0 4mm !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .table-scroll {
+    width: 100% !important;
+    max-width: none !important;
+    overflow: visible !important;
+  }
+
+  table.timetable {
+    display: table !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    table-layout: fixed;
+    border-collapse: collapse !important;
+    font-size: 11pt !important;
+  }
+
+  table.timetable thead {
+    display: table-header-group !important;
+  }
+
+  table.timetable tbody {
+    display: table-row-group;
+  }
+
+  table.timetable tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  table.timetable th,
+  table.timetable td {
+    color: #000 !important;
+    background: #fff !important;
+    border: 0.5pt solid #444 !important;
+    padding: 1mm 1.5mm !important;
+    font-size: 11pt !important;
+    line-height: 1.15;
+    overflow-wrap: break-word;
+    text-align: left;
+  }
+
+  table.timetable thead th {
+    font-weight: bold !important;
+    border-bottom: 1.2pt solid #000 !important;
+  }
+
+  table.timetable caption {
+    caption-side: top;
+    text-align: left;
+    font-weight: bold;
+    font-size: 11pt;
+    margin-bottom: 2mm;
+  }
+
+  .footnote {
+    font-size: 11pt !important;
+    margin-top: 3mm !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
