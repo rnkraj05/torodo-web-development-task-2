@@ -35,16 +35,30 @@ function show(id, total) {
 }
 
 function update() {
-  var now = new Date();
-  var day = now.getDay(); // 0 = Sunday
-  var nowMinutes = now.getHours() * 60 + now.getMinutes();
+  var parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Kolkata',
+    weekday: 'short',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23'
+  }).formatToParts(new Date());
+
+  var values = {};
+  parts.forEach(function (part) {
+    values[part.type] = part.value;
+  });
+
+  var day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(values.weekday);
+  var nowMinutes = Number(values.hour) * 60 + Number(values.minute);
 
   var r1 = day === 0 ? TIMES.r1.sun : TIMES.r1.monSat;
   var r2 = day === 0 ? TIMES.r2.sun : TIMES.r2.monSat;
+
   if (day === 5) {
     // The 05:40 Island Line boat does not run on Fridays.
     r2 = r2.filter(function (t) { return t !== '05:40'; });
   }
+
   show('nf-r1', nextAfter(r1, nowMinutes));
   show('nf-r2', nextAfter(r2, nowMinutes));
 }
